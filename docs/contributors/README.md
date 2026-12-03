@@ -7,7 +7,7 @@ SPDX-License-Identifier: Apache-2.0
 
 ## Requirements
 
-- Node.js matching `^20.19.0 || ^22.13.0 || >=24` (required by ESLint).
+- Node.js matching `^22.13.0 || >=24` for development and packaging.
 - Visual Studio Code 1.100 or newer.
 
 ## Development workflow
