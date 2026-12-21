@@ -9,7 +9,7 @@ dependencies = [
     "mlia-converters-pytorch==0.2.1",
     "mlia-converters-litert==0.2.1",
     "mlia-ethos-u==0.3.1",
-    "mlia-neural-technology==0.4.2",
+    "mlia-neural-technology==0.4.1",
     "mlia-model-explorer==0.3.0",
     # Declare Torch directly so this runtime can select its package index.
     # Keep this pin aligned with the converter's Torch requirement.
