@@ -157,9 +157,12 @@ jobs:
           if [ "$PRE_RELEASE" = "true" ]; then
             prerelease_args+=(--prerelease)
           fi
-          if gh release view "$REF_NAME" >/dev/null 2>&1; then
+          if is_draft=$(gh release view "$REF_NAME" --json isDraft --jq '.isDraft' 2>/dev/null); then
             gh release upload "$REF_NAME" artifacts/vsix/*.vsix artifacts/sbom/*.json \
               --clobber
+            if [ "$is_draft" = "true" ]; then
+              gh release edit "$REF_NAME" --draft=false
+            fi
           else
             gh release create "$REF_NAME" artifacts/vsix/*.vsix artifacts/sbom/*.json \
               --title "$REF_NAME" \
